@@ -26,11 +26,11 @@ class Person {
         return this.age;
     }
 
-    print(): void // public по умолчанию
+    print(): void // public за замовчуванням
     {
-        console.log("Имя: " + this.name);
-        console.log("Фамилия: " + this.surname);
-        console.log("Возраст: " + this.age);
+        console.log("Ім'я: " + this.name);
+        console.log("Прізвище: " + this.surname);
+        console.log("Вік: " + this.age);
     }
     public static nameToUpper(person: Person) {
         return person.name.toUpperCase();
@@ -40,19 +40,19 @@ class Person {
     }
 }
 
-let person: Person = new Person("Иван", "Иванов", 25);
+let person: Person = new Person("Іван", "Іванов", 25);
 person.print();
-// console.log(person.name); // Ошибка компиляции: приватное свойство недоступно
-person.setName("Петр");
+// console.log(person.name); // Помилка компіляції: приватна властивість недоступна
+person.setName("Петро");
 person.setSurname("Петров");
 person.setAge(30);
 person.print();
-console.log("Имя в верхнем регистре: " + Person.nameToUpper(person));
-console.log("Фамилия в верхнем регистре: " + Person.surnameToUpper(person));
-let copy = person; // копируются ссылки
+console.log("Ім'я у верхньому регістрі: " + Person.nameToUpper(person));
+console.log("Прізвище у верхньому регістрі: " + Person.surnameToUpper(person));
+let copy = person; // копіюються посилання
 copy.print();
-person.setName("Алексей");
-person.setSurname("Алексеев");
+person.setName("Олексій");
+person.setSurname("Олексєєв");
 person.setAge(22);
 copy.print();
 
@@ -64,26 +64,30 @@ class Operation {
 }
 
 let result = Operation.squareOfCircle(30);
-console.log("Площадь круга с радиусом 30 равна " + result);
+console.log("Площа круга з радіусом 30 дорівнює " + result);
 result = Operation.PI * 30 * 30;
-console.log("Площадь круга с радиусом 30 равна " + result);
+console.log("Площа круга з радіусом 30 дорівнює " + result);
 
 class User {
-    // Определение свойств через конструктор
+    // Визначення властивостей через конструктор
     constructor(private name?: string, private surname?: string, private age?: number) {
     }
     print(): void {
-        console.log("Имя: " + this.name);
-        console.log("Фамилия: " + this.surname);
-        console.log("Возраст: " + this.age);
+        console.log("Ім'я: " + this.name);
+        console.log("Прізвище: " + this.surname);
+        console.log("Вік: " + this.age);
     }
 }
 
+console.log("Користувач 1: ");
 let user1: User = new User();
 user1.print();
-let user2: User = new User("Андрей");
+console.log("Користувач 2: ");
+let user2: User = new User("Андрій");
 user2.print();
-let user3: User = new User("Андрей", "Кузнецов");
+console.log("Користувач 3: ");
+let user3: User = new User("Андрій", "Кузнєцов");
 user3.print();
-let user4: User = new User("Андрей", "Кузнецов", 30);
+console.log("Користувач 4: ");
+let user4: User = new User("Андрій", "Кузнєцов", 30);
 user4.print();
